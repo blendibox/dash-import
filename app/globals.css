@@ -1,0 +1,115 @@
+/* ─── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ─── Variáveis Soft UI ──────────────────────────────────────────────────────── */
+:root {
+  --bg:         #f8f9fa;
+  --surface:    #ffffff;
+  --surface2:   #f0f2f5;
+  --border:     rgba(0, 0, 0, 0.05);
+
+  --sidebar-bg: linear-gradient(195deg, #42424a 0%, #191919 100%);
+  --sidebar-w:  250px;
+
+  --accent:     #cb0c9f;
+  --accent2:    #17c1e8;
+  --accent3:    #82d616;
+  --accent4:    #fbcf33;
+
+  --grad-pink:  linear-gradient(195deg, #ec407a, #d81b60);
+  --grad-blue:  linear-gradient(195deg, #49a3f1, #1A73E8);
+  --grad-green: linear-gradient(195deg, #66BB6A, #43A047);
+  --grad-orange:linear-gradient(195deg, #FFA726, #FB8C00);
+  --grad-purple:linear-gradient(195deg, #747b8a, #495361);
+  --grad-info:  linear-gradient(195deg, #26c6da, #00acc1);
+
+  --text:       #344767;
+  --text-light: #7b809a;
+  --text-white: #ffffff;
+
+  --shadow-sm:  0 2px 12px 0 rgba(0,0,0,0.07);
+  --shadow-md:  0 4px 20px 0 rgba(0,0,0,0.10);
+  --shadow-card:0 20px 27px 0 rgba(0,0,0,0.05);
+  --shadow-colored: 0 4px 20px 0;
+
+  --radius-sm:  0.5rem;
+  --radius-md:  0.75rem;
+  --radius-lg:  1rem;
+  --radius-xl:  1.25rem;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────────── */
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-dm-sans), 'DM Sans', 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c8ccd4; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #a0a5b0; }
+
+/* ─── Toast ──────────────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #ffffff;
+  border-left: 4px solid #cb0c9f;
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  z-index: 9000;
+  box-shadow: var(--shadow-md);
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(.21,1.02,.73,1);
+  max-width: 320px;
+  pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ─── Loading overlay ─────────────────────────────────────────────────────────── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  transition: opacity 0.5s;
+}
+.loading-overlay.hidden { opacity: 0; pointer-events: none; }
+
+.loader-ring {
+  width: 44px; height: 44px;
+  border: 3px solid #f0f2f5;
+  border-top-color: #cb0c9f;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-text {
+  font-size: 12px;
+  color: var(--text-light);
+  letter-spacing: 0.5px;
+}
+
+/* ─── Pulse dot ──────────────────────────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(130,214,22,0.5); }
+  50%       { opacity: 0.8; box-shadow: 0 0 0 5px rgba(130,214,22,0); }
+}
